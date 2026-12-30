@@ -1,0 +1,17 @@
+{
+  "name": "summaries-x-grok-feed",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Atom/RSS feed publisher for X feed summaries stored in MySQL",
+  "main": "app.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.16.0"
+  }
+}
