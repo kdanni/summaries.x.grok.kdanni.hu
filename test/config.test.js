@@ -16,7 +16,7 @@ describe('config', () => {
   it('loads defaults and required database settings', () => {
     const config = loadConfig(required);
     assert.equal(config.db.port, 3306);
-    assert.equal(config.db.timezone, 'Europe/Budapest');
+    assert.equal(config.db.timezone, 'UTC');
     assert.equal(config.feedLimit, 30);
     assert.equal(config.feedToken, null);
     assert.equal(config.feedBaseUrl, 'https://summaries.x.grok.kdanni.hu');
@@ -24,6 +24,11 @@ describe('config', () => {
 
   it('requires database credentials', () => {
     assert.throws(() => loadConfig({}), /DB_HOST/);
+  });
+
+  it('keeps DB_TIMEZONE configurable as an IANA override', () => {
+    const config = loadConfig({ ...required, DB_TIMEZONE: 'Europe/Budapest' });
+    assert.equal(config.db.timezone, 'Europe/Budapest');
   });
 
   it('parses a local env file without overriding comments', () => {

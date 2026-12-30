@@ -27,7 +27,7 @@ Másold a `.env.example` fájlt `.env` néven helyi futtatáshoz, vagy add meg u
 | `DB_USER` | igen | — | MySQL felhasználó (elég egy csak olvasó jog) |
 | `DB_PASSWORD` | igen* | üres | MySQL jelszó |
 | `DB_NAME` | igen | — | Adatbázis, pl. `rackkdan_grok` |
-| `DB_TIMEZONE` | nem | `Europe/Budapest` | A `DATETIME` mezők időzónája |
+| `DB_TIMEZONE` | nem | `UTC` | A `DATETIME` mezők időzónája |
 | `PORT` | nem | `3000` | Helyi port; cPanelen a Passenger adja |
 | `FEED_BASE_URL` | nem | `https://summaries.x.grok.kdanni.hu` | A feed self/alternate linkjeinek alapja |
 | `FEED_TITLE` | nem | `X feed összefoglaló` | Feed cím |
@@ -37,7 +37,7 @@ Másold a `.env.example` fájlt `.env` néven helyi futtatáshoz, vagy add meg u
 
 \*A `DB_PASSWORD` kulcs kötelezően szerepeljen, üres jelszó is megadható.
 
-A `published_at` / `updated_at` mezők MySQL `DATETIME` értékek, időzóna nélkül. Az alkalmazás ezeket `DB_TIMEZONE` szerint értelmezi, és RFC 3339 / RFC 822 formában, eltolással írja a feedbe.
+A `published_at` / `updated_at` / `created_at` mezők MySQL `DATETIME` értékek, időzóna nélkül. Az X összefoglaló rutin ezeket UTC-ben írja (`UTC_TIMESTAMP()`), ezért a `DB_TIMEZONE` alapértelmezése `UTC`. Az alkalmazás a beolvasott értékeket `DB_TIMEZONE` szerint értelmezi, és RFC 3339 / RFC 822 formában, eltolással írja a feedbe. Ha egy telepítés más zónában tárolná ezeket az oszlopokat, a `DB_TIMEZONE` felülírható egy IANA zónanévvel, például `Europe/Budapest`.
 
 ## Helyi futtatás
 

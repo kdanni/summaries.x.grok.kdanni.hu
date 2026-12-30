@@ -35,7 +35,7 @@ function normalizeBaseUrl(url) {
 }
 
 function loadConfig(env = process.env) {
-  const timeZone = readString(env, 'DB_TIMEZONE', 'Europe/Budapest');
+  const timeZone = readString(env, 'DB_TIMEZONE', 'UTC');
   assertValidTimeZone(timeZone);
 
   const feedToken = readString(env, 'FEED_TOKEN', '');

@@ -26,7 +26,7 @@ function testConfig(overrides = {}) {
       user: 'feed',
       password: 'secret',
       database: 'rackkdan_grok',
-      timezone: 'Europe/Budapest',
+      timezone: 'UTC',
     },
     port: 0,
     feedBaseUrl: 'https://summaries.x.grok.kdanni.hu',
@@ -42,7 +42,7 @@ function testConfig(overrides = {}) {
       user: 'feed',
       password: 'secret',
       database: 'rackkdan_grok',
-      timezone: 'Europe/Budapest',
+      timezone: 'UTC',
       ...(overrides.db || {}),
     },
   };
